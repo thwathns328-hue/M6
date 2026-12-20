@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>เตือนกล้องจับความเร็ว M6</title>
+<meta name="claude:search" content="เว็บแอปเตือนกล้องจับความเร็วบนมอเตอร์เวย์ M6 แยกกล้องขาไปและขากลับ ใส่หลักกิโลเมตรของกล้อง ใช้ GPS ความแม่นยำสูง บันทึกจุดอ้างอิงตามป้าย กม. เพื่อล็อกตำแหน่งบนถนน เตือนด้วยเสียงก่อนถึง 2 กม. มีโหมดจำลองการขับ">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f2f3f7;--card:#fff;--tx:#14161c;--mut:#6a6f7c;--bd:#e4e6ee;--ac:#2563eb;--wr:#e5382b;--ok:#13824a;--mid:#b57a00;--sh:0 1px 2px rgba(20,22,40,.05),0 8px 24px rgba(20,22,40,.07);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0f13;--card:#181a21;--tx:#eceef4;--mut:#9096a5;--bd:#2a2d38;--ac:#5b8cff;--wr:#ff6b5c;--ok:#4cc27c;--mid:#e0a830;--sh:none}}
+:root[data-theme="dark"]{--bg:#0e0f13;--card:#181a21;--tx:#eceef4;--mut:#9096a5;--bd:#2a2d38;--ac:#5b8cff;--wr:#ff6b5c;--ok:#4cc27c;--mid:#e0a830;--sh:none}
+*{box-sizing:border-box}
+body{margin:0 auto;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Noto Sans Thai","Sarabun",sans-serif;padding:14px 14px 40px;max-width:520px;-webkit-tap-highlight-color:transparent}
+header{display:flex;gap:12px;align-items:center;margin:4px 2px 14px}
+.logo{width:44px;height:44px;border-radius:13px;background:linear-gradient(145deg,#ff6b5c,#e5382b);display:grid;place-items:center;font-size:24px;box-shadow:0 4px 12px rgba(229,56,43,.35)}
+header b{font-size:19px}.sub{font-size:13px;color:var(--mut)}
+.hero{color:#fff;background:linear-gradient(150deg,#0b2a6b,#2563eb 70%,#4f8cff);border-radius:22px;padding:18px 18px 16px;margin-bottom:14px;box-shadow:0 10px 28px rgba(37,99,235,.35)}
+.hero .mut{color:rgba(255,255,255,.78);font-size:14px}
+.hero .big{font-size:58px;font-weight:800;line-height:1.05;letter-spacing:-1px;font-variant-numeric:tabular-nums;margin:2px 0 6px}
+.pill{display:inline-block;background:rgba(255,255,255,.18);border-radius:99px;padding:3px 12px;font-size:14px;font-weight:700;margin-bottom:10px}
+.pill:empty{display:none}
+#next{background:rgba(0,0,0,.22);border-radius:14px;padding:11px 14px;font-size:17px;font-weight:700;color:#fff;margin-bottom:10px}
+#next::before{content:"📷 "}
+.hero .t-ok{color:#8dffb8}.hero .t-mid{color:#ffd166}.hero .t-bad{color:#ffb4aa}
+.cta{width:100%;margin-top:14px;padding:14px;font-size:18px;background:#fff;color:#0b2a6b;border-radius:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:var(--sh)}
+.card h2{font-size:16px;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+.n{width:24px;height:24px;border-radius:50%;background:var(--ac);color:#fff;font-size:13px;display:inline-grid;place-items:center}
+.mut{color:var(--mut);font-size:14px}
+.row{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;margin-top:10px}
+.f{display:flex;flex-direction:column;gap:3px;flex:1;min-width:84px}
+label{font-size:12px;color:var(--mut)}
+input,select{font:inherit;height:44px;padding:0 12px;border:1px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx);width:100%;min-width:0}
+input:focus,select:focus{outline:2px solid var(--ac);outline-offset:-1px}
+button{font:inherit;height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--ac);color:#fff;font-weight:700;white-space:nowrap}
+button:active{transform:scale(.97)}
+button.g{background:var(--bg);color:var(--tx);border:1px solid var(--bd)}
+.cam{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid var(--bd);font-weight:600}
+.cam button{height:34px;padding:0 12px;font-size:14px}
+.gh{margin-top:14px;font-weight:800;font-size:13px;color:var(--ac);letter-spacing:.3px}
+.alert{position:sticky;top:8px;z-index:9;background:linear-gradient(145deg,#ff6b5c,#d92b1e);color:#fff;border-radius:16px;padding:16px;margin-bottom:14px;font-size:20px;font-weight:800;display:none;text-align:center;box-shadow:0 10px 28px rgba(217,43,30,.45);animation:pl 1s infinite}
+.alert.on{display:block}
+@keyframes pl{50%{transform:scale(1.02)}}
+details summary{font-weight:700;cursor:pointer}
+.t-ok{color:var(--ok)}.t-mid{color:var(--mid)}.t-bad{color:var(--wr)}
+.gate{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px}
+.gc{text-align:center;max-width:340px}.gc .logo{margin:0 auto 14px;width:64px;height:64px;font-size:34px}
+#blk{display:none;position:fixed;inset:0;z-index:99;background:#000;color:#2b2b2b;align-items:center;justify-content:center;font-size:15px}
+.cam small{display:block;color:var(--mut);font-weight:400;font-size:13px}
+body{padding-bottom:100px}
+.tab{display:none}.tab.on{display:block;animation:fi .25s}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}}
+.hero .top{display:flex;justify-content:space-between;align-items:center}
+.hero .big{font-size:64px}
+.pill{cursor:pointer;margin:0}
+#next{background:rgba(0,0,0,.22);border-radius:16px;padding:12px 16px;margin:10px 0 8px}
+#next::before{content:none}
+.nd{font-size:42px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}.nu{font-size:18px;font-weight:700}
+.ns{font-size:15px;font-weight:700;opacity:.9}
+#next.hot{background:linear-gradient(145deg,#ff6b5c,#d92b1e);animation:pl 1s infinite}
+.bar{height:8px;background:rgba(255,255,255,.2);border-radius:9px;overflow:hidden;margin-bottom:10px}
+.bar i{display:block;height:100%;width:0;background:#8dffb8;border-radius:9px;transition:width .6s}
+.ctas{display:flex;gap:10px;margin-top:14px}.ctas .cta{margin-top:0;width:auto;flex:2}.ctas .c2{flex:1;background:rgba(255,255,255,.18);color:#fff}
+.n{width:auto;height:auto;background:none;font-size:20px}
+.lim{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;border:3px solid #e5382b;background:#fff;color:#000;font-style:normal;font-size:12px;font-weight:800;margin-left:10px;vertical-align:middle}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;background:var(--card);border-top:1px solid var(--bd);padding:6px 10px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 20px rgba(20,22,40,.08)}
+.tabs button{flex:1;height:auto;background:none;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:1px;font-size:12px;padding:6px 0}
+.tabs button i{font-style:normal;font-size:24px}.tabs button.on{color:var(--ac)}
+.spd{display:inline-block;font-size:22px;font-weight:800;background:rgba(255,255,255,.18);border-radius:12px;padding:2px 12px;margin-bottom:6px;font-variant-numeric:tabular-nums}
+.spd:empty{display:none}.spd.over{background:#e5382b;animation:pl .6s infinite}
+</style>
+</head>
+<body>
+<div class="gate" id="gate"><div class="gc"><div class="logo">🚨</div><h2>เตือนกล้อง M6</h2><p id="gmsg" class="mut">กำลังตรวจสอบ…</p><button id="gbtn" style="display:none" onclick="signIn()">เข้าสู่ระบบด้วย Google</button><button id="gout" class="g" style="display:none" onclick="signOut()">ออกจากระบบ</button></div></div>
+<div id="blk" onclick="blackOff()">แตะจอเพื่อกลับ</div>
+<header><div class="logo">🚨</div><div><b>เตือนกล้อง M6</b><div class="sub">แจ้งเตือนกล้องจับความเร็วด้วยเสียง</div></div></header>
+<div class="alert" id="alert"></div>
+<div class="mut" id="who" style="margin:-6px 2px 10px"></div>
+
+<div class="tab on" id="t-home">
+<section class="hero">
+  <div class="top"><span class="mut">ตำแหน่งปัจจุบัน</span><span class="pill" id="dirNow" onclick="flipDir()"></span></div>
+  <div class="big" id="kmNow">— กม.</div>
+  <div class="spd" id="spd"></div>
+  <div id="next"><div class="ns">ยังไม่มีตำแหน่ง</div></div>
+  <div class="bar"><i id="barI"></i></div>
+  <div class="mut" id="gps">GPS: ยังไม่เริ่ม</div>
+  <div class="mut" id="mode"></div>
+  <div class="ctas"><button id="startBtn" class="cta" onclick="toggleGps()">▶ เริ่ม GPS</button><button class="cta c2" onclick="blackOn()">🌑 จอดำ</button></div>
+</section>
+<div class="card" id="hint"><h2>👋 เริ่มต้นใช้งาน</h2><div class="mut">บอกว่าตอนนี้อยู่หลัก กม. ไหน แล้วกด เริ่ม GPS ได้เลย</div>
+<div class="row"><div class="f"><label>ตอนนี้อยู่ กม.</label><input id="qKm" type="number" step="0.1" inputmode="decimal" placeholder="เช่น 12"></div><button onclick="qStart()">ตั้งค่า</button></div></div>
+</div>
+
+<div class="tab" id="t-cams">
+<div class="card">
+  <h2><span class="n">📷</span>กล้องจับความเร็ว</h2>
+  <div class="row">
+    <div class="f"><label>หลัก กม.</label><input id="camKm" type="number" step="0.1" inputmode="decimal" placeholder="26"></div>
+    <div class="f"><label>จำกัด</label><input id="camLim" type="number" inputmode="numeric" placeholder="80"></div>
+    <div class="f"><label>ฝั่ง</label><select id="camDir"><option value="1">ขาไป</option><option value="-1">ขากลับ</option><option value="0">ทั้งสอง</option></select></div>
+    <div class="f" id="noteF" style="display:none;flex-basis:100%"><label>หมายเหตุ (ไม่บังคับ)</label><input id="camNote" type="text" style="width:100%"></div><button id="addBtn" onclick="addCam()">+ เพิ่ม</button>
+  </div>
+  <div id="list"></div>
+</div>
+
+<div class="card" id="adm" style="display:none">
+  <h2>🛠 แอดมิน</h2>
+  <div class="gh">รายงานกล้องรอตรวจ</div><div id="rep"></div>
+  <div class="gh">อีเมลที่อนุญาตให้ใช้งาน</div>
+  <div class="row"><div class="f"><label>อีเมล Gmail</label><input id="alEmail" type="email" style="width:100%"></div><button onclick="addAllowed()">เพิ่ม</button></div>
+  <div id="alw"></div>
+</div>
+
+</div>
+<div class="tab" id="t-set">
+<div class="card">
+  <h2><span class="n">🧭</span>ทิศทาง และตำแหน่งเริ่มต้น</h2>
+  <div class="row">
+    <div class="f"><label>ทิศทาง</label><select id="dir" onchange="S.dir=parseInt(this.value);dirRef=null;warned.clear();save();render()"><option value="1">ขาไป (กม.เพิ่ม)</option><option value="-1">ขากลับ (กม.ลด)</option></select></div>
+    <div class="f"><label>ตอนนี้อยู่ กม.</label><input id="startKm" type="number" step="0.1" inputmode="decimal" placeholder="0"></div>
+    <button onclick="setStart()">ตั้งค่า</button>
+  </div>
+  <div class="mut" style="margin-top:8px">ถ้ามีจุดอ้างอิง (ข้อ 3) แอปจะรู้ กม. และทิศทางเองจาก GPS</div>
+</div>
+
+<div class="card">
+  <h2><span class="n">📍</span>จุดอ้างอิง (แม่นที่สุด)</h2>
+  <div class="mut">ผ่านป้ายหลัก กม. แล้วกดบันทึกตอนผ่านป้าย (ให้ผู้โดยสารกด) ทำครั้งเดียวใช้ได้ทั้งไปและกลับ</div>
+  <div class="row">
+    <div class="f"><label>หลัก กม.</label><input id="refKm" type="number" step="0.1" inputmode="decimal" placeholder="10"></div>
+    <button onclick="addRef()">📍 บันทึกตำแหน่ง</button>
+  </div>
+  <div class="row" style="align-items:center"><span class="mut" id="refInfo" style="flex:1"></span><button class="g" onclick="clearRefs()">ล้าง</button></div>
+</div>
+
+<div class="card">
+  <h2><span class="n">🔔</span>ตั้งค่าการเตือน</h2>
+  <div class="row">
+    <div class="f"><label>เตือนก่อนถึง (กม.)</label><input id="warnKm" type="number" step="0.1" value="2"></div>
+    <div class="f"><label>เตือนเมื่อเกินจำกัด (กม./ชม.)</label><input id="tol" type="number" value="5"></div>
+    <button class="g" onclick="testVoice()">🔊 ทดสอบเสียง</button>
+    <button class="g" onclick="blackOn()">🌑 โหมดจอดำ</button>
+  </div>
+  <div class="mut" style="margin-top:8px">เปิดหน้านี้ค้างไว้และไม่ล็อกจอ ถ้า GPS ไม่ทำงาน ให้เปิดใน Safari/Chrome ไม่ใช่ในแอป Claude</div>
+</div>
+
+<div class="card">
+  <details>
+    <summary>🧪 โหมดจำลอง (ทดสอบโดยไม่ต้องขับ)</summary>
+    <div class="row">
+      <div class="f"><label>ความเร็ว</label><input id="simSpd" type="number" value="120"></div>
+      <div class="f"><label>เร็วขึ้น</label><select id="simX"><option>1</option><option selected>10</option><option>30</option></select></div>
+      <button class="g" id="simBtn" onclick="toggleSim()">▶ จำลอง</button>
+    </div>
+  </details>
+</div>
+</div>
+<nav class="tabs">
+  <button class="on" data-t="home" onclick="tab('home')"><i>🚗</i>ขับรถ</button>
+  <button data-t="cams" onclick="tab('cams')"><i>📷</i>กล้อง</button>
+  <button data-t="set" onclick="tab('set')"><i>⚙️</i>ตั้งค่า</button>
+</nav>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+let S = { cams: [], refs: [], km: null, dir: 1 };
+try {
+  const x = JSON.parse(localStorage.getItem('m6v2') || localStorage.getItem('m6cams') || 'null');
+  if (x) {
+    S.cams = (x.cams || []).map(c => ({ id: c.id || Math.random().toString(36).slice(2), km: c.km, limit: c.limit, dir: c.dir == null ? 0 : c.dir }));
+    S.refs = x.refs || []; if (x.dir) S.dir = x.dir;
+  }
+} catch (e) {}
+function save() { try { localStorage.setItem('m6v2', JSON.stringify({ refs: S.refs, dir: S.dir })); } catch (e) {} }
+$('dir').value = S.dir;
+
+let spd = 0, lastSpeed = 0;
+let warned = new Set(), watchId = null, prev = null, lastGood = null, mode = '', dirRef = null, simTimer = null, wake = null;
+const dirName = d => d === 1 ? 'ขาไป' : d === -1 ? 'ขากลับ' : 'ทั้งสองฝั่ง';
+
+function setStart() {
+  const v = parseFloat($('startKm').value); if (isNaN(v)) return;
+  S.km = v; S.dir = parseInt($('dir').value); warned.clear(); prev = null; dirRef = null; mode = 'dr'; save(); render();
+}
+function addRef() {
+  const km = parseFloat($('refKm').value); if (isNaN(km)) return;
+  if (!lastGood || Date.now() - lastGood.t > 15000 || lastGood.acc > 25) { alert('ยังไม่มีสัญญาณ GPS ที่แม่นพอ (ต้อง ±25 ม. หรือดีกว่า) กดเริ่ม GPS แล้วรอสักครู่'); return; }
+  S.refs = S.refs.filter(r => r.km !== km);
+  S.refs.push({ km, la: lastGood.la, lo: lastGood.lo });
+  S.refs.sort((a, b) => a.km - b.km); save();
+  $('refKm').value = (km + S.dir).toFixed(1).replace(/\.0$/, ''); render();
+}
+function clearRefs() { if (confirm('ล้างจุดอ้างอิงทั้งหมด?')) { S.refs = []; save(); render(); } }
+
+function speak(t) {
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'th-TH'; u.rate = 0.95; speechSynthesis.speak(u); } catch (e) {}
+  try { const a = new (window.AudioContext || window.webkitAudioContext)(); [0, 0.25].forEach(s => { const o = a.createOscillator(); o.frequency.value = 880; o.connect(a.destination); o.start(a.currentTime + s); o.stop(a.currentTime + s + 0.15); }); } catch (e) {}
+  try { navigator.vibrate && navigator.vibrate([300, 150, 300]); } catch (e) {}
+}
+function testVoice() { speak('ข้างหน้าอีก 2 กิโลเมตร มีกล้องจับความเร็ว'); }
+
+function check() {
+  if (S.km == null) return;
+  const w = parseFloat($('warnKm').value) || 2;
+  let nxt = null;
+  S.cams.forEach(c => {
+    if (c.dir !== 0 && c.dir !== S.dir) return;
+    const ahead = (c.km - S.km) * S.dir;
+    if (ahead < -0.3) { warned.delete(c.id); return; }
+    if (ahead < 0) return;
+    if (nxt == null || ahead < nxt.ahead) nxt = { c, ahead };
+    if (ahead <= w && !warned.has(c.id)) {
+      warned.add(c.id);
+      const msg = `ข้างหน้าอีก ${(Math.round(ahead * 10) / 10)} กิโลเมตร มีกล้องจับความเร็ว` + (c.limit ? ` จำกัด ${c.limit}` : '');
+      speak(msg);
+      const el = $('alert'); el.textContent = '⚠️ ' + msg; el.classList.add('on');
+      setTimeout(() => el.classList.remove('on'), 12000);
+    }
+  });
+  const nx = $('next'); nx.classList.toggle('hot', !!nxt && nxt.ahead <= w);
+  nx.innerHTML = nxt ? `<div><span class="nd">${nxt.ahead < 1 ? Math.round(nxt.ahead * 100) * 10 : nxt.ahead.toFixed(1)}</span><span class="nu"> ${nxt.ahead < 1 ? 'ม.' : 'กม.'}</span></div><div class="ns">กล้องถัดไป กม. ${nxt.c.km}${nxt.c.limit ? ' · จำกัด ' + nxt.c.limit : ''}</div>` : `<div class="ns">ไม่มีกล้อง${dirName(S.dir)}ข้างหน้า</div>`;
+  const tl = parseFloat($('tol').value), tol = isNaN(tl) ? 5 : tl;
+  const sp = $('spd'); sp.textContent = spd >= 1 ? Math.round(spd) + ' กม./ชม.' : '';
+  if (nxt && nxt.c.limit && nxt.ahead <= w && spd > nxt.c.limit + tol) {
+    sp.classList.add('over');
+    if (Date.now() - lastSpeed > 8000) {
+      lastSpeed = Date.now();
+      const m = `ความเร็วเกิน ลดความเร็ว จำกัด ${nxt.c.limit}`;
+      speak(m);
+      const el = $('alert'); el.textContent = '⚠️ ' + m; el.classList.add('on');
+      setTimeout(() => el.classList.remove('on'), 6000);
+    }
+  } else sp.classList.remove('over');
+  $('barI').style.width = nxt ? Math.max(4, 100 * (1 - Math.min(nxt.ahead, 3 * w) / (3 * w))) + '%' : '0%';
+}
+
+function listFor(d) {
+  const a = S.cams.filter(c => c.dir === d); if (!a.length) return '';
+  return `<div class="gh">${d === 1 ? '▲ ' : d === -1 ? '▼ ' : ''}${dirName(d)}</div>` + a.map(c =>
+    `<div class="cam"><span><b>กม. ${c.km}</b>${c.limit ? `<em class="lim">${c.limit}</em>` : ''}</span>${isAdmin ? `<button class="g" onclick="delCam('${c.id}')">ลบ</button>` : ''}</div>`).join('');
+}
+function render() {
+  $('addBtn').textContent = isAdmin ? '+ เพิ่ม' : '📨 ส่งรายงาน';
+  $('noteF').style.display = isAdmin ? 'none' : '';
+  $('adm').style.display = isAdmin ? '' : 'none';
+  $('hint').style.display = S.km == null ? '' : 'none';
+  $('kmNow').textContent = S.km == null ? '— กม.' : S.km.toFixed(2) + ' กม.';
+  $('dirNow').textContent = (S.dir === 1 ? '▲ ขาไป' : '▼ ขากลับ') + ' · แตะสลับ';
+  $('dir').value = S.dir;
+  $('list').innerHTML = S.cams.length ? listFor(1) + listFor(-1) + listFor(0) : '<div class="mut" style="margin-top:8px">ยังไม่มีกล้อง</div>';
+  $('refInfo').textContent = S.refs.length ? `${S.refs.length} จุด (กม. ${S.refs[0].km}–${S.refs[S.refs.length - 1].km})` + (S.refs.length < 2 ? ' · ต้องมีอย่างน้อย 2 จุด' : '') : 'ยังไม่มีจุดอ้างอิง';
+  $('mode').textContent = mode === 'route' ? '🎯 ล็อกตามเส้นทางอ้างอิง (แม่นสุด)' : mode === 'dr' ? '📏 นับระยะจากความเร็ว GPS (คลาดเคลื่อนสะสมได้)' : mode === 'sim' ? '🧪 โหมดจำลอง' : '';
+  check();
+}
+
+function hav(a, b, c, d) {
+  const R = 6371000, r = x => x * Math.PI / 180;
+  const h = Math.sin(r(c - a) / 2) ** 2 + Math.cos(r(a)) * Math.cos(r(c)) * Math.sin(r(d - b) / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+
+// ฉายตำแหน่งลงบนเส้นอ้างอิง คืนค่า กม. หรือ null ถ้าอยู่นอกเส้นทาง
+function snap(la, lo) {
+  const r = S.refs; if (r.length < 2) return null;
+  const k = Math.cos(la * Math.PI / 180);
+  const xy = p => [(p.lo - lo) * 111320 * k, (p.la - la) * 110540];
+  let best = null;
+  for (let i = 0; i < r.length - 1; i++) {
+    const A = xy(r[i]), B = xy(r[i + 1]), dx = B[0] - A[0], dy = B[1] - A[1], L2 = dx * dx + dy * dy;
+    if (!L2) continue;
+    const t = -(A[0] * dx + A[1] * dy) / L2;
+    if ((i === 0 && t < -0.02) || (i === r.length - 2 && t > 1.02)) continue;
+    const tc = Math.max(0, Math.min(1, t));
+    const dist = Math.hypot(A[0] + tc * dx, A[1] + tc * dy);
+    if (dist < Math.max(250, Math.sqrt(L2) * 0.08) && (!best || dist < best.dist)) best = { dist, km: r[i].km + tc * (r[i + 1].km - r[i].km) };
+  }
+  return best ? best.km : null;
+}
+
+function onFix(p) {
+  const c = p.coords, t = p.timestamp, acc = c.accuracy;
+  const q = acc <= 10 ? ['t-ok', 'ดีมาก'] : acc <= 25 ? ['t-ok', 'ดี'] : acc <= 40 ? ['t-mid', 'พอใช้'] : ['t-bad', 'อ่อน (ข้ามค่านี้)'];
+  $('gps').innerHTML = `GPS: <b class="${q[0]}">${q[1]}</b> ±${Math.round(acc)} ม.` + (c.speed != null ? ` · ${Math.round(c.speed * 3.6)} กม./ชม.` : '');
+  if (acc > 40) return;
+  const cur = { la: c.latitude, lo: c.longitude, t, acc };
+  lastGood = cur;
+  let dt = 0;
+  if (prev) {
+    dt = (t - prev.t) / 1000; if (dt <= 0) return;
+    if (dt < 30 && hav(prev.la, prev.lo, cur.la, cur.lo) / dt > 90) return; // กระโดดเกินจริง
+  }
+  spd = (c.speed != null && c.speed >= 0) ? c.speed * 3.6 : (prev && dt > 0 ? hav(prev.la, prev.lo, cur.la, cur.lo) / dt * 3.6 : 0);
+  const sn = snap(cur.la, cur.lo);
+  if (sn != null) {
+    if (dirRef == null) dirRef = sn;
+    else if (Math.abs(sn - dirRef) > 0.1) { S.dir = sn > dirRef ? 1 : -1; dirRef = sn; }
+    S.km = sn; mode = 'route';
+  } else if (S.km != null && prev) {
+    dt = Math.min(dt, 10);
+    const hasSp = c.speed != null && c.speed >= 0;
+    let d = hasSp ? c.speed * dt : hav(prev.la, prev.lo, cur.la, cur.lo);
+    if ((hasSp && c.speed < 1) || (!hasSp && d < 3)) d = 0;
+    S.km += S.dir * d / 1000; mode = 'dr';
+  }
+  prev = cur; render();
+}
+
+function reqWake() { try { navigator.wakeLock && navigator.wakeLock.request('screen').then(l => wake = l).catch(() => {}); } catch (e) {} }
+document.addEventListener('visibilitychange', () => { if (!document.hidden && watchId != null) reqWake(); });
+
+function toggleGps() {
+  if (watchId != null) {
+    navigator.geolocation.clearWatch(watchId); watchId = null; prev = null;
+    $('startBtn').textContent = '▶ เริ่ม GPS'; $('gps').textContent = 'GPS: หยุดแล้ว'; return;
+  }
+  if (!navigator.geolocation) { $('gps').textContent = 'เครื่องนี้ไม่รองรับ GPS'; return; }
+  speak('เริ่มระบบเตือนกล้อง'); reqWake();
+  watchId = navigator.geolocation.watchPosition(onFix, e => {
+    $('gps').innerHTML = '<b class="t-bad">GPS ผิดพลาด:</b> ' + (e.code === 1 ? 'ไม่ได้รับอนุญาตตำแหน่ง ลองเปิดลิงก์ใน Safari/Chrome แล้วกดอนุญาต' : e.code === 3 ? 'รอสัญญาณนานเกินไป ลองออกที่โล่ง' : e.message);
+  }, { enableHighAccuracy: true, maximumAge: 0, timeout: 15000 });
+  $('startBtn').textContent = '■ หยุด GPS'; $('gps').textContent = 'GPS: กำลังหาสัญญาณ…';
+}
+
+function toggleSim() {
+  if (simTimer) { clearInterval(simTimer); simTimer = null; $('simBtn').textContent = '▶ จำลอง'; return; }
+  if (S.km == null) { alert('ตั้งตำแหน่งเริ่มต้นในข้อ 1 ก่อน'); return; }
+  speak('เริ่มโหมดจำลอง'); mode = 'sim'; $('simBtn').textContent = '■ หยุด';
+  simTimer = setInterval(() => {
+    const v = parseFloat($('simSpd').value) || 120, x = parseInt($('simX').value);
+    spd = v; S.km += S.dir * (v / 3600) * x; render();
+  }, 1000);
+}
+// ===== Firebase: ล็อกอิน / สิทธิ์ / รายงานกล้อง =====
+const FB = { apiKey: "AIzaSyAS5Fu2-WYE8Nhqc1VHntrhyhsL78cAM0M", authDomain: "m6-alert.firebaseapp.com", projectId: "m6-alert", storageBucket: "m6-alert.firebasestorage.app", messagingSenderId: "614995685032", appId: "1:614995685032:web:75a237da908ca5f8e19c9d" };
+const ADMIN_EMAIL = 'thwathns328@gmail.com';
+let me = null, isAdmin = false, db = null, auth = null, unsub = [], REP = [], ALW = [];
+try { S.cams = JSON.parse(localStorage.getItem('m6cache') || '[]'); } catch (e) {}
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function gmsg(t, btn, out) { $('gmsg').textContent = t; $('gbtn').style.display = btn ? '' : 'none'; $('gout').style.display = out ? '' : 'none'; $('gate').style.display = 'flex'; }
+function initFb() {
+  if (!FB.apiKey) { gmsg('ยังไม่ได้ตั้งค่า Firebase ในไฟล์ (ต้องวางค่า firebaseConfig)'); return; }
+  firebase.initializeApp(FB); auth = firebase.auth(); db = firebase.firestore();
+  db.enablePersistence({ synchronizeTabs: true }).catch(() => {});
+  auth.onAuthStateChanged(onUser);
+}
+function signIn() { auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e => gmsg('เข้าสู่ระบบไม่สำเร็จ: ' + e.message, true)); }
+function signOut() { auth.signOut(); }
+async function onUser(u) {
+  unsub.forEach(f => f()); unsub = []; me = u; isAdmin = false;
+  if (!u) { $('who').textContent = ''; gmsg('เข้าสู่ระบบเพื่อใช้งาน', true); render(); return; }
+  const em = (u.email || '').toLowerCase();
+  isAdmin = !!ADMIN_EMAIL && em === ADMIN_EMAIL.toLowerCase();
+  let ok = isAdmin;
+  if (!ok) {
+    try { ok = (await db.collection('allowed').doc(em).get()).exists; if (ok) localStorage.setItem('m6ok', em); }
+    catch (e) { ok = localStorage.getItem('m6ok') === em; } // ออฟไลน์: ใช้สิทธิ์ที่เคยตรวจแล้ว
+  }
+  if (!ok) { gmsg('บัญชี ' + em + ' ยังไม่ได้รับอนุญาต ส่งอีเมลนี้ให้แอดมินเพื่อขอสิทธิ์', false, true); return; }
+  $('gate').style.display = 'none';
+  $('who').innerHTML = '👤 ' + esc(em) + (isAdmin ? ' · แอดมิน' : '') + ' · <a href="#" onclick="signOut();return false">ออก</a>';
+  unsub.push(db.collection('cameras').onSnapshot(sn => {
+    S.cams = sn.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => a.km - b.km);
+    try { localStorage.setItem('m6cache', JSON.stringify(S.cams)); } catch (e) {}
+    render();
+  }, () => {}));
+  if (isAdmin) {
+    unsub.push(db.collection('reports').orderBy('ts', 'desc').onSnapshot(sn => { REP = sn.docs.map(d => ({ id: d.id, ...d.data() })); renderAdm(); }, () => {}));
+    unsub.push(db.collection('allowed').onSnapshot(sn => { ALW = sn.docs.map(d => d.id).sort(); renderAdm(); }, () => {}));
+  }
+  render();
+}
+async function addCam() {
+  const km = parseFloat($('camKm').value); if (isNaN(km) || !me) return;
+  const d = { km, limit: parseInt($('camLim').value) || null, dir: parseInt($('camDir').value) };
+  try {
+    if (isAdmin) await db.collection('cameras').add(d);
+    else { await db.collection('reports').add({ ...d, note: $('camNote').value.trim().slice(0, 190), by: me.email, ts: firebase.firestore.FieldValue.serverTimestamp() }); alert('ส่งรายงานให้แอดมินแล้ว ขอบคุณครับ'); }
+    $('camKm').value = ''; $('camLim').value = ''; $('camNote').value = '';
+  } catch (e) { alert('ไม่สำเร็จ: ' + e.message); }
+}
+function delCam(id) { if (isAdmin && confirm('ลบกล้องนี้?')) db.collection('cameras').doc(id).delete().catch(e => alert(e.message)); }
+function renderAdm() {
+  $('rep').innerHTML = REP.length ? REP.map(r => `<div class="cam"><span>📷 กม. ${esc(r.km)} · ${dirName(r.dir)}${r.limit ? ' · จำกัด ' + esc(r.limit) : ''}<small>โดย ${esc(r.by)}${r.note ? ' · ' + esc(r.note) : ''}</small></span><span style="display:flex;gap:6px"><button onclick="appr('${r.id}')">✓</button><button class="g" onclick="rej('${r.id}')">✕</button></span></div>`).join('') : '<div class="mut">ไม่มีรายงานใหม่</div>';
+  $('alw').innerHTML = ALW.length ? ALW.map(e => `<div class="cam"><span>${esc(e)}</span><button class="g" onclick="rmAllowed('${esc(e)}')">ลบ</button></div>`).join('') : '<div class="mut">ยังไม่มี</div>';
+}
+async function appr(id) {
+  const r = REP.find(x => x.id === id); if (!r || typeof r.km !== 'number') return;
+  const b = db.batch();
+  b.set(db.collection('cameras').doc(), { km: r.km, limit: r.limit || null, dir: r.dir });
+  b.delete(db.collection('reports').doc(id));
+  try { await b.commit(); } catch (e) { alert(e.message); }
+}
+function rej(id) { if (confirm('ลบรายงานนี้?')) db.collection('reports').doc(id).delete().catch(e => alert(e.message)); }
+async function addAllowed() {
+  const e = $('alEmail').value.trim().toLowerCase(); if (!e.includes('@')) return;
+  try { await db.collection('allowed').doc(e).set({ at: Date.now() }); $('alEmail').value = ''; } catch (x) { alert(x.message); }
+}
+function rmAllowed(e) { if (confirm('ลบสิทธิ์ ' + e + '?')) db.collection('allowed').doc(e).delete().catch(x => alert(x.message)); }
+function blackOn() { $('blk').style.display = 'flex'; reqWake(); }
+function blackOff() { $('blk').style.display = 'none'; }
+function tab(t) {
+  document.querySelectorAll('.tab').forEach(e => e.classList.toggle('on', e.id === 't-' + t));
+  document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+  window.scrollTo(0, 0);
+}
+function flipDir() { S.dir = -S.dir; dirRef = null; warned.clear(); save(); render(); }
+function qStart() { $('startKm').value = $('qKm').value; setStart(); }
+render(); initFb();
+</script>
+</body>
+</html>
